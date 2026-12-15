@@ -4644,3 +4644,33 @@ html[data-theme="light"] :is(.fx-orbit,.fx-orbit-shade){display:none}
 .fx .fx-scope .v3-player{position:relative;aspect-ratio:1920/804;overflow:hidden;border-radius:var(--v3-radius);background:#000;transition:aspect-ratio .5s ease}
 .fx .fx-scope .v3-player video{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:16/9;transform:translateY(-50%);border-radius:0}
 .fx .fx-scope .v3-player.is-playing{aspect-ratio:16/9}
+
+/* Panam: process steps, a sideways strip of before/after pairs in the order the work went. */
+.fx-steps{list-style:none;margin:22px 0 0;padding:0 0 14px;display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,720px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;counter-reset:fxstep;scrollbar-width:thin;overscroll-behavior-x:contain}
+.fx-steps:focus-visible{outline:2px solid var(--accent,#e7b07a);outline-offset:4px;border-radius:12px}
+.fx-steps li{scroll-snap-align:start;counter-increment:fxstep}
+.fx-steps figure{margin:0}
+.fx-steps img{display:block;width:100%;aspect-ratio:5/2;object-fit:contain;border-radius:12px;background:#0c0c0c;cursor:zoom-in}
+.fx-steps figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--muted)}
+.fx-steps figcaption b{display:block;margin-bottom:2px;font-size:15px;color:var(--text,inherit);font-weight:600}
+.fx-steps figcaption b::before{content:counter(fxstep,decimal-leading-zero);margin-right:10px;color:var(--accent,#e7b07a);font-variant-numeric:tabular-nums}
+
+/* Implant Surgery: hold to operate */
+.fx-op{position:relative;margin:24px 0 8px;aspect-ratio:16/9;border-radius:var(--v3-radius,16px);overflow:hidden;background:#050505;box-shadow:0 0 0 1px rgba(255,122,69,.18);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.fx-op-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fx-op::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 26%,transparent 64%,rgba(0,0,0,.6));transition:box-shadow .3s}
+.fx-op.is-holding::after{box-shadow:inset 0 0 0 2px rgba(255,122,69,.55),inset 0 0 80px rgba(255,122,69,.16)}
+.fx-op-hud{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto;padding:clamp(12px,2.4vw,22px);color:#f3ece6;font-size:clamp(11px,1.2vw,13px);letter-spacing:.02em;pointer-events:none;font-variant-numeric:tabular-nums}
+.fx-op-tag{opacity:.72}
+.fx-op-phase{grid-column:1;grid-row:2;margin-top:4px;font-size:clamp(14px,1.8vw,19px);font-weight:600;color:#fff}
+.fx-op-read{grid-column:2;grid-row:1;text-align:right;opacity:.72}
+.fx-op-pct{grid-column:2;grid-row:2;text-align:right;margin-top:4px;font-size:clamp(14px,1.8vw,19px);font-weight:600;color:#ff9a6e}
+.fx-op-bar{grid-column:1/-1;grid-row:4;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;margin-bottom:clamp(50px,7vw,70px)}
+.fx-op-bar i{display:block;height:100%;background:#ff7a45;transform-origin:left;transform:scaleX(0)}
+.fx-op-btn{position:absolute;z-index:2;left:50%;bottom:clamp(12px,2.4vw,22px);transform:translateX(-50%);min-width:180px;padding:13px 26px;border-radius:999px;border:1px solid rgba(255,122,69,.7);background:rgba(20,10,6,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;touch-action:none;transition:background .2s,transform .2s}
+.fx-op-btn:hover{background:rgba(255,122,69,.22)}
+.fx-op-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.fx-op.is-holding .fx-op-btn{background:#ff7a45;border-color:#ff7a45;transform:translateX(-50%) scale(.97)}
+.fx-op-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+@media (max-width:600px){.fx-op{aspect-ratio:4/3}.fx-op-btn{min-width:150px;padding:11px 20px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.fx-op-btn,.fx-op::after{transition:none}}

@@ -4674,3 +4674,44 @@ html[data-theme="light"] :is(.fx-orbit,.fx-orbit-shade){display:none}
 .fx-op-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
 @media (max-width:600px){.fx-op{aspect-ratio:4/3}.fx-op-btn{min-width:150px;padding:11px 20px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.fx-op-btn,.fx-op::after{transition:none}}
+
+/* Fan 3D: challenges */
+.fx-issue{margin:34px 0 0;padding:28px 0 0;border-top:1px solid var(--line,rgba(255,255,255,.12))}
+.fx-issue:first-of-type{margin-top:26px}
+.fx-issue h3{display:flex;gap:14px;align-items:baseline;margin:0 0 18px;font-size:clamp(19px,2vw,24px);line-height:1.3;font-weight:600}
+.fx-issue-n{color:var(--accent,#ff7a45);font-variant-numeric:tabular-nums;font-size:.8em}
+.fx-issue-dl{margin:0;display:grid;gap:14px;max-width:760px}
+.fx-issue-dl>div{display:grid;grid-template-columns:130px 1fr;gap:16px}
+.fx-issue-dl dt{color:var(--muted);font-size:14px;padding-top:2px}
+.fx-issue-dl dd{margin:0}
+.fx-issue-dl dd p{margin:0 0 6px}
+.fx-issue-dl ol{margin:0;padding-left:20px;display:grid;gap:5px}
+.fx-issue-quote{margin:20px 0 0;padding:14px 18px;max-width:760px;border-left:2px solid var(--accent,#ff7a45);background:rgba(255,255,255,.035);border-radius:0 10px 10px 0}
+.fx-issue-quote p{margin:4px 0;font-style:normal}
+.fx-issue-tag{margin:0 0 8px!important;font-size:13px;color:var(--muted)}
+.fx-issue-row{margin-top:22px}
+.fx-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;align-items:start}
+.fx-shots.fx-two{grid-template-columns:repeat(2,1fr)}
+.fx-shots.fx-one{grid-template-columns:minmax(0,260px)}
+.fx-shots.fx-stack{grid-template-columns:1fr 1fr}
+.fx-shots .fx-wide{grid-column:1/-1}
+.fx-shots.fx-stack .fx-tall{grid-column:1/-1;max-width:520px}
+.fx-shot{margin:0!important}
+.fx-shot img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#0b0b0b;border-radius:10px}
+.fx-shots .fx-wide img{max-height:none}
+.fx-shots.fx-stack .fx-tall img{max-height:none}
+.fx-shot figcaption{font-size:12.5px;margin-top:6px;color:var(--muted)}
+.fx-shot-video video{width:100%;height:auto;display:block;border-radius:10px;background:#000;aspect-ratio:auto}
+.fx-issue-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+.fx-issue-card{margin:0;padding:22px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:14px}
+.fx-issue-card:first-of-type{margin:0}
+.fx-issue-card h3{margin-bottom:10px}
+.fx-issue-card>p{margin:0 0 8px}
+.fx-card-shots{grid-template-columns:minmax(0,1fr);margin-top:16px}
+.fx-card-shots .fx-shot:first-child img{max-height:200px;width:auto;max-width:100%}
+.fx-issues-sum{margin-top:34px!important;padding-top:22px;border-top:1px solid var(--line,rgba(255,255,255,.12));font-size:clamp(16px,1.6vw,19px);line-height:1.6;max-width:760px}
+@media (max-width:760px){.fx-issue-dl>div{grid-template-columns:1fr;gap:4px}.fx-shots.fx-two,.fx-shots.fx-stack,.fx-issue-cards{grid-template-columns:1fr}.fx-shots{grid-template-columns:repeat(2,1fr)}}
+/* figures get wrapped in a .gl card at runtime; span the wrapper */
+.fx-shots>:has(>.fx-wide){grid-column:1/-1}
+.fx-shots.fx-stack>:has(>.fx-tall){grid-column:1/-1;max-width:560px}
+.fx-card-shots>:first-child{justify-self:start}

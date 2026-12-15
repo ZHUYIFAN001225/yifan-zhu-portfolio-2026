@@ -3,6 +3,8 @@
 // so no .blend or model file is ever published or offered for download. No official logos.
 // Films start muted and play with sound once the visitor presses play.
 
+import { surgeryIssues, panamIssues } from './fan-issues.mjs';
+
 const disclaimer = t => t('Unofficial fan work, not affiliated with CD PROJEKT RED. Non-commercial. The base character and scene models come from the game files, so only rendered results are shown; no project or model files are shared.', '非官方粉丝作品，与 CD PROJEKT RED 无关。非商用。角色与场景底模取自游戏文件，这里只展示渲染结果，不提供任何工程文件或模型文件。');
 
 function kit(t, A) {
@@ -32,7 +34,7 @@ export function renderPanam(t, document) {
       [['Made with', '工具'], 'Blender · Cycles, 256 samples + OIDN denoising · Claude Fable 5.2', 'Blender · Cycles，256 采样 + OIDN 降噪 · Claude Fable 5.2'],
       [['Output', '产出'], 'A 4K film, an 8K still and a layer-by-layer breakdown', '4K 成片、8K 单帧、逐层拆解短片'],
       [['Proof it is 3D', '证明是 3D'], 'Clay, mesh and 248 facial joint points, rendered from the same scene as the film', '白模、网格和 248 个面部关节点，与成片出自同一个场景']])}
-    ${index([['process', ['Process', '制作流程']], ['films', ['Films', '成片']], ['proof', ['Not AI video', '不是 AI 视频']], ['ai', ['What the AI drove', 'AI 做了什么']], ['rounds', ['Rounds', '反复调整']], ['still', ['8K still', '8K 单帧']]])}
+    ${index([['process', ['Process', '制作流程']], ['films', ['Films', '成片']], ['proof', ['Not AI video', '不是 AI 视频']], ['ai', ['What the AI drove', 'AI 做了什么']], ['challenges', ['Challenges', '遇到的问题']], ['still', ['8K still', '8K 单帧']]])}
 
     ${sec('process', ['Process', '制作流程'], ['From model to finished film', '从模型到成片'], `
       ${p('The order the work actually went in. Each image is a before and after: left is how it was, right is the version kept. Drag or scroll sideways.', '实际的制作顺序。每张图都是修改前后：左边是原来，右边是保留的版本。可以左右拖动查看。')}
@@ -53,9 +55,7 @@ export function renderPanam(t, document) {
       [['Light', '灯光'], 'A studio window as the key light, with an f/2 depth of field.', '画室窗光作主光，镜头景深 f/2。'],
       [['Finishing', '后期'], 'Motion blur, a film grade and grain.', '动态模糊、胶片调色和颗粒。']]))}
 
-    ${sec('rounds', ['Rounds', '反复调整'], ['Many rounds of looking closely', '一轮轮盯着细节改'], `
-      ${p('Lighting, expression and skin went through many rounds. I looked at each render, named what was wrong, and the AI changed the scene and rendered again. Two of those rounds:', '灯光、表情和肤质都反复调了很多轮。我看每一版渲染，指出哪里不对，AI 改场景再重新渲染。其中两轮：')}
-      <div class="dr-pair">${fig('eye-fix', ['Eye whites in shadow, before and after, at frames 24, 120, 170 and 216', '眼白暗处修正前后，第 24、120、170、216 帧'])}${fig('sun-glow', ['Frame 150, before and after adding the sun glow', '第 150 帧，加阳光光晕前后'])}</div>`)}
+    ${panamIssues(t, A)}
 
     ${sec('still', ['8K still', '8K 单帧'], '', `
       ${fig('still-8k', ['Frame 208, rendered in Cycles at 8K (7680 × 4320) and reduced here', '第 208 帧，Cycles 8K 渲染（7680 × 4320），网页上为缩小版'])}`)}
@@ -76,7 +76,7 @@ export function renderCyberSurgery(t, document) {
       [['Made with', '工具'], 'Blender · Cycles · Claude Fable 5.2, with Claude Opus 5.5 for part of it', 'Blender · Cycles · 主要用 Claude Fable 5.2，部分用 Claude Opus 5.5'],
       [['Output', '产出'], 'A 1080p film, a clay and mesh breakdown, several camera set-ups', '1080p 成片、白模网格拆解、多个机位'],
       [['The hard part', '难点'], 'Tools held about 1 cm from the hand, welding point by point along the circuit lines in the palm', '工具始终离手约 1 cm，沿掌心电路纹路逐点焊接']])}
-    ${index([['operate', ['Try it', '亲手试试']], ['layers', ['Three layers', '三层拆解']], ['precision', ['Precision', '精度']], ['cameras', ['Cameras', '机位']]])}
+    ${index([['operate', ['Try it', '亲手试试']], ['layers', ['Three layers', '三层拆解']], ['precision', ['Precision', '精度']], ['challenges', ['Challenges', '遇到的问题']], ['cameras', ['Cameras', '机位']]])}
 
     ${sec('operate', ['Try it', '亲手试试'], ['Hold to run the surgery', '按住，让机械臂开始手术'], `
       ${p('This is the first full render: the original camera angle in warm light, rendered in Cycles, with the camera held still for 5 seconds. Hold the button and the arms weld along the palm; let go and they stop.', '这是最早正式渲染的那一版：原机位、黄光，Cycles 渲染，镜头固定不动，一共 5 秒。按住按钮，机械臂沿着掌心焊接；松开就停。')}
@@ -98,6 +98,8 @@ export function renderCyberSurgery(t, document) {
       [['Sparks', '火花'], 'Modelled on real welding sparks: fine orange-red particles, high saturation, low brightness.', '参考真实焊接火花：高饱和、低亮度的橙红细粒。'],
       [['Render layers', '渲染分层'], 'Finished render, clay and mesh rendered as three separate layers.', '成片、白模、网格三层分别渲染。'],
       [['Edit', '剪辑'], 'Cut to the rhythm of a reference video.', '按参考视频的节奏卡点剪辑。']]))}
+
+    ${surgeryIssues(t, A)}
 
     ${sec('cameras', ['Cameras', '机位'], ['Several camera set-ups', '多个机位'], `
       ${p('An orbit, a rotating top-down shot and a low side angle, plus the original angle lit two ways, in yellow and in blue.', '环绕、俯拍旋转、侧面低角，另有原机位的黄光和蓝光两套灯光。')}

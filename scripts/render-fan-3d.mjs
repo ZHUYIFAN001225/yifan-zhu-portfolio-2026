@@ -1,7 +1,7 @@
 // Two Cyberpunk 2077 fan pieces made by directing Claude to drive Blender through scripts.
 // Only rendered results are shown: the character and scene base models come from the game files,
 // so no .blend or model file is ever published or offered for download. No official logos.
-// Web videos are silent: their source edits use music the author has no licence for.
+// Films start muted and play with sound once the visitor presses play.
 
 const disclaimer = t => t('Unofficial fan work, not affiliated with CD PROJEKT RED. Non-commercial. The base character and scene models come from the game files, so only rendered results are shown; no project or model files are shared.', '非官方粉丝作品，与 CD PROJEKT RED 无关。非商用。角色与场景底模取自游戏文件，这里只展示渲染结果，不提供任何工程文件或模型文件。');
 
@@ -24,7 +24,7 @@ export function renderPanam(t, document) {
   const A = 'assets/projects/panam/';
   const { fig, film, sec, p, list, tldr, index } = kit(t, A);
   const body = `<article class="full-case single-project am-case dr fx"><a class="back-link" href="work.html">${t('Back to All Work', '返回全部作品')}</a>
-    <section class="case-head am-head fx-head">${film('film', ['Final cut · 17.7 s. The clay render cuts on every drum hit and the finished render returns at the climax. Released on Douyin, 1 Dec 2026; shown here without its soundtrack.', '成片 · 17.7 秒。白模跟着鼓点快切，高潮时切回成片。2026 年 12 月 1 日发布于抖音；网页版不带配乐。'], { scope: true })}<div class="fx-intro"><p class="eyebrow">${t('3D character · AI-driven Blender · Cycles · Dec 2026', '三维角色 · AI 驱动 Blender · Cycles · 2026 年 12 月')}</p>
+    <section class="case-head am-head fx-head">${film('film', ['Final cut · 17.7 s. The clay render cuts on every drum hit and the finished render returns at the climax. Released on Douyin, 1 Dec 2026.', '成片 · 17.7 秒。白模跟着鼓点快切，高潮时切回成片。2026 年 12 月 1 日发布于抖音。'], { scope: true })}<div class="fx-intro"><p class="eyebrow">${t('3D character · AI-driven Blender · Cycles · Dec 2026', '三维角色 · AI 驱动 Blender · Cycles · 2026 年 12 月')}</p>
       <h1>${t('Panam — Character Close-up', '帕南 · 角色特写')}</h1>
       <p>${t('A close-up of Panam from Cyberpunk 2077. I directed Claude to drive Blender through scripts for her expression, hair, skin and cinematic light, then rendered the film in Cycles at 4K. The clay, mesh and facial-joint layers sit beside the film to make one point plainly: this is a rendered 3D model, not an AI-generated video.', '《赛博朋克2077》帕南的一段特写。我让 Claude 写脚本驱动 Blender，完成面部表情、头发、皮肤和电影光照，最后用 Cycles 渲染成 4K 短片。白模、网格和面部关节点和成片放在一起，说明一件事：这是渲染出来的 3D 模型，不是 AI 生成的视频。')}</p>
       <p class="i2e-note">${disclaimer(t)}</p></div></section>
@@ -71,7 +71,7 @@ export function renderCyberSurgery(t, document) {
       <h1>${t('Cyberpunk 2077 — Implant Surgery', '2077 义体手术')}</h1>
       <p>${t('An implant surgery in the style of Cyberpunk 2077: an implant set into a palm, four robotic arms taking turns, welding sparks. I directed Claude to build and animate it in Blender through scripts. The film cuts between the finished render, clay and mesh to show how precise it is.', '还原一段《赛博朋克2077》风格的义体植入手术：手掌植入体、四个机械臂轮流作业、焊接火花。我让 Claude 写脚本驱动 Blender 完成建模和动画。成片、白模、网格交替切换，展示它的精度。')}</p>
       <p class="fx-quote">${t('Making 3D with AI is not the hard part. Precision is.', 'AI 做 3D 不难，难的是精度。')}</p>
-      <p class="i2e-note"><span>${disclaimer(t)}</span> <span>${t('The original edit uses music taken from a TikTok reference, so the film plays silent here.', '原片配乐取自一段 TikTok 参考视频，不是授权音乐，所以网页版静音播放。')}</span></p></div></section>
+      <p class="i2e-note"><span>${disclaimer(t)}</span> <span>${t('The music comes from a TikTok reference video.', '配乐取自一段 TikTok 参考视频。')}</span></p></div></section>
     ${tldr([[role, ...roleText],
       [['Made with', '工具'], 'Blender · Cycles · Claude Fable 5.2, with Claude Opus 5.5 for part of it', 'Blender · Cycles · 主要用 Claude Fable 5.2，部分用 Claude Opus 5.5'],
       [['Output', '产出'], 'A 1080p film, a clay and mesh breakdown, several camera set-ups', '1080p 成片、白模网格拆解、多个机位'],

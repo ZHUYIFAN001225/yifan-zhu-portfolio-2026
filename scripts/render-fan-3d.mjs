@@ -79,8 +79,8 @@ export function renderCyberSurgery(t, document) {
     ${index([['operate', ['Try it', '亲手试试']], ['layers', ['Three layers', '三层拆解']], ['precision', ['Precision', '精度']], ['cameras', ['Cameras', '机位']]])}
 
     ${sec('operate', ['Try it', '亲手试试'], ['Hold to run the surgery', '按住，让机械臂开始手术'], `
-      ${p('These are the 5 seconds of the clay and mesh breakdown. Hold the button and the arms work; let go and they stop. The hand is scanned as clay, the arms weld, then the finished render returns.', '这是白模网格拆解的那 5 秒。按住按钮，机械臂就开始作业，松开就停。先把手扫描成白模，机械臂焊接，最后回到成片。')}
-      <div class="fx-op" data-op="${A}op/" data-frames="75" data-phases="6,67">
+      ${p('This is the first full render: the original camera angle in warm light, rendered in Cycles, with the camera held still for 5 seconds. Hold the button and the arms weld along the palm; let go and they stop.', '这是最早正式渲染的那一版：原机位、黄光，Cycles 渲染，镜头固定不动，一共 5 秒。按住按钮，机械臂沿着掌心焊接；松开就停。')}
+      <div class="fx-op" data-op="${A}op/" data-frames="75" data-phases="0,75">
         <canvas class="fx-op-canvas" aria-hidden="true"></canvas>
         <div class="fx-op-hud" aria-hidden="true"><span class="fx-op-tag">${t('Surgical unit · 4 arms', '手术单元 · 4 个机械臂')}</span><span class="fx-op-phase" data-op-phase>${t('Standby', '待命')}</span><span class="fx-op-read">${t('Tool to palm ≈ 1 cm', '工具离掌心 ≈ 1 cm')}</span><span class="fx-op-pct" data-op-pct>0%</span><span class="fx-op-bar"><i data-op-bar></i></span></div>
         <button type="button" class="fx-op-btn" data-op-btn>${t('Hold to operate', '按住施术')}</button>

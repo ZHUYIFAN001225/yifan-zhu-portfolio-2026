@@ -34,7 +34,7 @@ export function surgeryIssues(t, A) {
         title: ['Fingers bending out of shape (the one changed most)', '手指变形、畸形（改得最多的一个）'],
         problem: [['When a finger bent, the back of it caved in at the knuckle, the pad bulged, and the thumb twisted like a snake. It did not always show through the camera, but from a low angle it was obvious.', '手指一弯，指背在指节处凹进去，指肚鼓起来，大拇指扭得像蛇。从镜头里不一定看得出来，换到低角度就很明显。']],
         cause: [
-          ['The first guesses were wrong: first that the bend direction was miscalculated (the game skeleton’s axis runs across the finger), then that the helper bones at the knuckles were not following.', '前几次都判断错了：先以为是弯曲方向算错了（游戏骨骼的轴是横着穿过手指的），又以为是指节上的辅助骨没跟着动。'],
+          ['The first guesses were wrong: first that the bend direction was miscalculated (the skeleton’s axis runs across the finger), then that the helper bones at the knuckles were not following.', '前几次都判断错了：先以为是弯曲方向算错了（骨骼的轴是横着穿过手指的），又以为是指节上的辅助骨没跟着动。'],
           ['The real cause: the model’s bind pose is already slightly curled. My pose straightened the fingers past it, which is the same as bending them backwards. The script also shifted bones by 2–11 mm.', '根本原因：模型的绑定原形本来就是自然微弯的，我的姿势把手指掰得比原形还直，等于反向折了；脚本还把骨头平移了 2–11 mm。']],
         steps: [
           ['Adjusted how much each joint bends.', '调整每个关节的弯曲比例。'],

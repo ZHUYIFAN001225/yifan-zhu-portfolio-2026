@@ -6,6 +6,7 @@ import {productCases} from './product-case-data.mjs';
 import {renderVisualWork,resourceCopy} from './render-visual-work.mjs';
 import {renderIdeaToEdit} from './render-idea-to-edit.mjs';
 import {renderDoodleToReal} from './render-doodle-to-real.mjs';
+import {renderPanam,renderCyberSurgery} from './render-fan-3d.mjs';
 import {renderStoryboardSkill} from './render-storyboard-skill.mjs';
 
 const dictionary = {};
@@ -211,6 +212,8 @@ export async function renderPortfolio() {
   await fs.writeFile('project-anxiety-market.html',anxiety());
   await fs.writeFile('project-idea-to-edit.html',renderIdeaToEdit(t,document));
   await fs.writeFile('project-doodle-to-real.html',renderDoodleToReal(t,document));
+  await fs.writeFile('project-panam.html',renderPanam(t,document));
+  await fs.writeFile('project-cyber-surgery.html',renderCyberSurgery(t,document));
   await fs.writeFile('project-storyboard-skill.html',renderStoryboardSkill(t,document));
   for(const [file,html] of renderProductDemos(t,document))await fs.writeFile(file,html);
   // Register the strings used by the dynamic collection title and media dialog.

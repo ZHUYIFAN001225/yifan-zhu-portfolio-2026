@@ -24,6 +24,8 @@ const entries = [
   "project-anxiety-market.html",
   "project-idea-to-edit.html",
   "project-doodle-to-real.html",
+  "project-panam.html",
+  "project-cyber-surgery.html",
   "project-storyboard-skill.html",
   "project-beauty-marketplace.html",
   "project-glasgow-booking.html",

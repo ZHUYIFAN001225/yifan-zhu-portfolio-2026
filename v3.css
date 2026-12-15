@@ -4627,3 +4627,20 @@ html[data-body=a]:has(.bk-day) .v3-mobile-dock>*+*{border-left-color:rgba(255,25
 .fx-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.fx-trio .dr-fig{margin:10px 0 18px}
 @media(max-width:760px){.fx-list li{grid-template-columns:1fr;gap:4px}.fx-trio{grid-template-columns:1fr}}
 .fx .dr-pair{align-items:start}
+
+/* Film first, then the words. */
+.fx .case-head.fx-head{display:block}
+.fx .fx-head .fx-film{margin:0 0 30px}
+.fx .fx-intro{max-width:780px}
+/* Implant Surgery: the orbit plays behind the page, blurred, like the Glasgow desk behind its case. */
+.fx-orbit,.fx-orbit-shade{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:-1}
+.fx-orbit{filter:blur(14px) saturate(1.1) brightness(.72);transform:scale(1.08);opacity:0;transition:opacity 1.2s ease}
+.fx-orbit.is-on{opacity:1}
+.fx-orbit-shade{background:linear-gradient(180deg,rgba(11,12,13,.55),rgba(11,12,13,.35) 40%,rgba(11,12,13,.6))}
+html[data-theme="light"] :is(.fx-orbit,.fx-orbit-shade){display:none}
+@media (prefers-reduced-motion:reduce){.fx-orbit{transition:none}}
+
+/* Cinemascope head films: the 1920x1080 file carries baked-in bars; show the picture area only until the visitor presses play. */
+.fx .fx-scope .v3-player{position:relative;aspect-ratio:1920/804;overflow:hidden;border-radius:var(--v3-radius);background:#000;transition:aspect-ratio .5s ease}
+.fx .fx-scope .v3-player video{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:16/9;transform:translateY(-50%);border-radius:0}
+.fx .fx-scope .v3-player.is-playing{aspect-ratio:16/9}

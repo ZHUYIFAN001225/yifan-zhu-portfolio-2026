@@ -5,6 +5,8 @@ const S = 'assets/v3/scenes/';
 // over a blurred wash of themselves, so nothing is ever stretched past its own resolution.
 export const SCENE = {
   'salon-booking': { video: S + 'salon-loop.mp4', poster: S + 'salon-loop.jpg' },
+  'panam': { video: S + 'panam-loop.mp4', poster: S + 'panam-loop.jpg' },
+  'cyber-surgery': { video: S + 'surgery-loop.mp4', poster: S + 'surgery-loop.jpg' },
   'beauty-marketplace': { wall: [['discover', 'detail', 'make-it-real', 'matches', 'creator'], ['booked', 'similar', 'c-home', 'taste', 'saved'], ['c-portfolio', 'availability', 'search', 'chat', 'profile'], ['matches-map', 'c-requests', 'discover', 'summary', 'c-calendar'], ['detail', 'creator-search', 'booked', 'c-respond', 'work-info'], ['make-it-real', 'messages', 'c-home', 'preview', 'matches']] },
   'idea-to-edit': { video: S + 'idea-to-edit.mp4', poster: S + 'idea-to-edit.jpg' },
   'doodle-to-real': { video: 'assets/projects/doodle-to-real/a-05-landscape.mp4', poster: 'assets/projects/doodle-to-real/a-05-landscape.jpg' },
@@ -33,5 +35,5 @@ export const ACCENT = {
   'blender-reel': '#7fb2ff', 'ai-video-restyle': '#ff8a6b', 'web-prototype': '#f4b541', 'ai-motion': '#8f7bff',
   'modeling-01': '#7fb2ff', 'modeling-02': '#8fe3ff', 'modeling-03': '#7fb2ff', 'ear-shield': '#62b0ff',
   'anxiety-market': '#ff9d6e', 'biodiversity-clock': '#c9d97a', 'seedwalkers': '#9fd18b', 'machine-mapping': '#c39bff',
-  'scone': '#e6b66e', 'cross-culture': '#f0a35e', 'resource-platform': '#7fc4ff', 'beauty-marketplace': '#f5a3c7', 'salon-booking': '#5fd39a'
+  'scone': '#e6b66e', 'cross-culture': '#f0a35e', 'resource-platform': '#7fc4ff', 'beauty-marketplace': '#f5a3c7', 'salon-booking': '#5fd39a', 'panam': '#e7b07a', 'cyber-surgery': '#ff7a45'
 };

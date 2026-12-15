@@ -31,6 +31,7 @@ const entries = [
   "project-glasgow-booking.html",
   "scripts/language.js","scripts/site-audio.js",
   "scripts/case-lightbox.js",
+  "scripts/orbit-bg.js",
   "scripts/portfolio-catalog.mjs",
   "scripts/gallery.mjs",
   "scripts/v3-site.js",
